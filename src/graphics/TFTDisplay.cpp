@@ -1934,7 +1934,10 @@ void TFTDisplay::sendCommand(uint8_t com)
             break;
         }
 #endif
-#if !defined(TFT_NV3031B)
+#if !defined(TFT_NV3031B) && !defined(ST7789_CS)
+        // For ST7789_CS, LovyanGFX owns TFT_BL via LEDC (setBrightness).
+        // Calling backlightEnable->set() calls pinMode/digitalWrite which detaches LEDC in Arduino ESP32 v3.x (IDF5),
+        // breaking subsequent tft->setBrightness() calls.
         backlightEnable->set(true);
 #endif
 #if ARCH_PORTDUINO
@@ -2008,7 +2011,9 @@ void TFTDisplay::sendCommand(uint8_t com)
         panelAwake = false;
         wakeRepaintPending = false;
 #endif
+#if !defined(ST7789_CS)
         backlightEnable->set(false);
+#endif
 #if ARCH_PORTDUINO
         tft->clear();
         if (portduino_config.displayBacklight.pin > 0)
