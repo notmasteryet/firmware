@@ -1,8 +1,8 @@
 // Battery monitoring via voltage divider on GPIO 0 (ADC1 CH0)
 #define BATTERY_PIN 0
 #define ADC_CHANNEL ADC_CHANNEL_0
-#define ADC_MULTIPLIER 3.27 // calibrated: 7.5V bat / 2.3V on pin (1M+470k divider)
-#define NUM_CELLS 2
+#define ADC_MULTIPLIER 2.07 // 1M:1M divider, calibrated: 4.20V bat read as 4.06V at 2.0
+#define NUM_CELLS 1
 
 #define ROTARY_A 20
 #define ROTARY_B 23
